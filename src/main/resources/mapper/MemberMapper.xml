@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper PUBLIC
+        "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.sisamybatis.mapper.MemberMapper">
+
+    <select id="selectAll"
+            resultType="com.example.sisamybatis.model.Member">
+        SELECT * FROM member
+    </select>
+
+    <select id="selectById">
+        SELECT * FROM member WHERE id=#{id}
+    </select>
+
+    <select id="selectByEmail">
+        SELECT * FROM member WHERE email=#{email}
+    </select>
+
+    <select id="selectAllOrderByAgeAsc">
+        SELECT * FROM member ORDER BY age ASC
+    </select>
+
+    <select id="selectAllOrderBy">
+        SELECT * FROM member ORDER BY ${order} ${dir}
+    </select>
+
+<!--    <select id="selectByNameLike">-->
+<!--        SELECT * FROM member WHERE name LIKE #{name}-->
+<!--    </select>-->
+
+<!--    <select id="selectAllCount">-->
+<!--        SELECT COUNT(*) FROM member-->
+<!--    </select>-->
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="member.id" keyColumn="id">
+        INSERT INTO member(name, email, age) VALUES(#{member.name}, #{member.email}, #{member.age})
+    </insert>
+
+    <update id="update">
+        UPDATE member SET name=#{member.name}, email=#{member.email}, age=#{member.age}
+        WHERE id=#{member.id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM member WHERE id=#{id}
+    </delete>
+</mapper>
+
+<!--<beans xmlns="http://www.springframework.org/schema/beans"-->
+<!--       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"-->
+<!--       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">-->
+
+
+<!--</beans>-->
